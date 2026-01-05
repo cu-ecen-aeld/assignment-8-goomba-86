@@ -9,6 +9,7 @@ inherit module
 
 SRC_URI = "git://git@github.com/cu-ecen-aeld/assignment-7-goomba-86.git;protocol=ssh;branch=main \
            file://0001-Remove-unnecessary-components-from-Makefile.patch \
+           file://misc-modules \
            "
 
 # Modify these as desired
@@ -17,16 +18,18 @@ SRCREV = "412e0ed6c45c35d98deed002eb457a1069662fb3"
 
 S = "${WORKDIR}/git"
 
+inherit update-rc.d
+INITSCRIPT_NAME = "misc-modules"
+
 EXTRA_OEMAKE:append:task-install = " -C ${STAGING_KERNEL_DIR} M=${S}/misc-modules"
 EXTRA_OEMAKE += "KERNELDIR=${STAGING_KERNEL_DIR}"
 
 RPROVIDES:${PN} += "kernel-module-misc-modules"
 
-# do_compile() {
-#   oe_runmake
-# }
-#
-# do_install () {
-#   install -d ${D}${sysconfdir}/init.d
-#   install -m 0755 ${S}/init ${D}${sysconfdir}/init.d/misc-modules
-# }
+FILES:${PN} += "/etc/*"
+
+do_install:append () {
+  install -d ${D}${sysconfdir}/init.d
+  install -m 0755 ${WORKDIR}/misc-modules ${D}${sysconfdir}/init.d/
+}
+

@@ -1,0 +1,25 @@
+
+#!/bin/bash
+
+KERNEL=`uname -r`
+MODDIR="/lib/modules/${KERNEL}/extra"
+
+case "$1" in
+  start)
+    echo "Adding misc modules"
+    faulty=$MODDIR/faulty.ko
+    hello=$MODDIR/hello.ko
+    insmod $faulty
+    insmod $hello
+    ;;
+  stop)
+    echo -n "Removing misc modules"
+    rmmod faulty
+    rmmod hello
+    ;;
+  *)
+    echo "Usage: $0 {start|stop}"
+  exit 1
+esac
+
+exit 0
