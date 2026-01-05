@@ -5,8 +5,11 @@
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
 
+inherit module 
+
 SRC_URI = "git://git@github.com/cu-ecen-aeld/assignment-7-goomba-86.git;protocol=ssh;branch=main \
            file://0001-Remove-unnecessary-components-from-Makefile.patch \
+           file://scull \
            "
 
 # Modify these as desired
@@ -18,16 +21,14 @@ S = "${WORKDIR}/git"
 inherit update-rc.d
 INITSCRIPT_NAME = "scull"
 
-inherit module
-
 EXTRA_OEMAKE:append:task-install = " -C ${STAGING_KERNEL_DIR} M=${S}/scull"
 EXTRA_OEMAKE += "KERNELDIR=${STAGING_KERNEL_DIR}"
 
-do_compile() {
-  oe_runmake
-}
+RPROVIDES:${PN} += "kernel-module-scull"
 
-do_install () {
+FILES:${PN} += "/etc/*"
+
+do_install:append () {
   install -d ${D}${sysconfdir}/init.d
-  install -m 0755 ${WORKDIR}/scull.init ${D}${sysconfdir}/init.d/scull
+  install -m 0755 ${WORKDIR}/scull ${D}${sysconfdir}/init.d/
 }

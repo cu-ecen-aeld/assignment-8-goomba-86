@@ -1,0 +1,21 @@
+#!/bin/bash
+
+KERNEL=`uname -r`
+MODDIR="/lib/modules/${KERNEL}/extra"
+
+case "$1" in
+  start)
+    echo "Adding scull module"
+    devpath=$MODDIR/scull.ko
+    insmod $devpath
+    ;;
+  stop)
+    echo -n "Removing scull module"
+    rmmod scull
+    ;;
+  *)
+    echo "Usage: $0 {start|stop}"
+  exit 1
+esac
+
+exit 0

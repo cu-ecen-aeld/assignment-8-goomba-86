@@ -1,0 +1,23 @@
+From 26f22543c269b192f1feac0c64a3609aabad1b7d Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Olli=20Sj=C3=B6berg?= <olli.a.sjoberg@gmail.com>
+Date: Mon, 5 Jan 2026 10:37:04 +0200
+Subject: [PATCH] Remove unnecessary components from Makefile
+
+---
+ Makefile | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index 7b08c49..20b21ba 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1,8 +1,5 @@
+ 
+-SUBDIRS =  misc-progs misc-modules \
+-           skull scull scullc scullp lddbus sculld scullv shortprint simple tty \
+-	   pci usb\
+-	   sbull snull short
++SUBDIRS =  misc-modules scull 
+ 
+ all: subdirs
+ 
